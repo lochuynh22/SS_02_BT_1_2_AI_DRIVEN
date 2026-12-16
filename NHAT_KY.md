@@ -17,7 +17,7 @@ Bản tham khảo có AI hỗ trợ. Codex thực hiện cả bước chuẩn b�
 |---|---|---|---|
 | 0 | Cả 8 test dừng khi Node truy cập đường dẫn tạm trong AppData. | `node ../starter/kiem_thu/chay.js 0` báo 0/8, cùng lỗi `EPERM: operation not permitted, lstat`. Chạy lại với quyền truy cập thư mục tạm đạt 8/8, 0 lỗi. | Giữ mã vì lần chạy lại cùng phiên bản đã qua đủ 8 test. Các lần sau dùng thư mục tạm có quyền ghi. |
 | 0 | Không thấy chỗ hỏng khi thử add, list và done. | `node todo.js done 2` rồi `node todo.js list` in `#1 [ ] Đặt phòng họp` và `#2 [x] Gửi lịch demo cho khách`. `node todo.js done 9` báo `Không có việc #9.`, mã 1. | Giữ cách tìm theo số việc và báo lỗi trước khi ghi dữ liệu. |
-| 1 | ... | ... | ... |
+| 1 | Không thấy chỗ hỏng. Đổi tên giữ nguyên số và trạng thái. | `node todo.js rename 1 "Đặt phòng A"`, `node todo.js rename 2 "Gửi lịch cho khách"` rồi `node todo.js list` cho `#1 [ ] Đặt phòng A` và `#2 [x] Gửi lịch cho khách`. `node todo.js rename 2 "   "` trả mã 1. `node ../starter/kiem_thu/chay.js 1` đạt 12/12, 0 lỗi. | Giữ vì chỉ trường tên thay đổi, 8 test cũ vẫn qua. |
 | 2 | ... | ... | ... |
 | 3 | ... | ... | ... |
 
@@ -28,6 +28,6 @@ Số lượt gửi tính theo tin nhắn riêng giao tính năng cho agent. Code
 | Lần | Tệp bị đổi (`git status --short`) | Test ngay sau khi agent xong (`# pass` / `# tests`) | Test sau khi xử lý | Số lượt gửi cho agent | Số lần quay lui |
 |---|---|---|---|---|---|
 | 0 | 1 (`?? todo.js`) | 0/8 | 8/8 | 0 | 0 |
-| 1 | ... | ... | ... | ... | ... |
+| 1 | 1 (`M todo.js`) | 12/12 | 12/12 | 0 | 0 |
 | 2 | ... | ... | ... | ... | ... |
 | 3 | ... | ... | ... | ... | ... |

@@ -60,8 +60,15 @@ function run(command, ...args) {
       save(data);
       return `Đã xong #${task.id}: ${task.name}`;
     }
+    case 'rename': {
+      if (args.length !== 2) throw new Error('Cách dùng: rename <số> "<tên mới>"');
+      const task = findTask(tasks, args[0]);
+      task.name = taskName(args[1]);
+      save(data);
+      return `Đã đổi tên #${task.id}: ${task.name}`;
+    }
     default:
-      throw new Error('Cách dùng: node todo.js add | list | done');
+      throw new Error('Cách dùng: node todo.js add | list | done | rename');
   }
 }
 
