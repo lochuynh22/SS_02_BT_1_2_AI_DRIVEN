@@ -18,7 +18,8 @@ Bản tham khảo có AI hỗ trợ. Codex thực hiện cả bước chuẩn b�
 | 0 | Cả 8 test dừng khi Node truy cập đường dẫn tạm trong AppData. | `node ../starter/kiem_thu/chay.js 0` báo 0/8, cùng lỗi `EPERM: operation not permitted, lstat`. Chạy lại với quyền truy cập thư mục tạm đạt 8/8, 0 lỗi. | Giữ mã vì lần chạy lại cùng phiên bản đã qua đủ 8 test. Các lần sau dùng thư mục tạm có quyền ghi. |
 | 0 | Không thấy chỗ hỏng khi thử add, list và done. | `node todo.js done 2` rồi `node todo.js list` in `#1 [ ] Đặt phòng họp` và `#2 [x] Gửi lịch demo cho khách`. `node todo.js done 9` báo `Không có việc #9.`, mã 1. | Giữ cách tìm theo số việc và báo lỗi trước khi ghi dữ liệu. |
 | 1 | Không thấy chỗ hỏng. Đổi tên giữ nguyên số và trạng thái. | `node todo.js rename 1 "Đặt phòng A"`, `node todo.js rename 2 "Gửi lịch cho khách"` rồi `node todo.js list` cho `#1 [ ] Đặt phòng A` và `#2 [x] Gửi lịch cho khách`. `node todo.js rename 2 "   "` trả mã 1. `node ../starter/kiem_thu/chay.js 1` đạt 12/12, 0 lỗi. | Giữ vì chỉ trường tên thay đổi, 8 test cũ vẫn qua. |
-| 2 | ... | ... | ... |
+| 2 | Không thấy chỗ hỏng khi thêm có hạn hoặc không hạn. | `node todo.js add "In tài liệu" --due 2026-12-10` và `node todo.js add "Thử máy chiếu"` tạo #3 và #4. `node todo.js list` in `#3 [ ] In tài liệu (hạn 2026-12-10)` và `#4 [ ] Thử máy chiếu`. | Giữ cách lưu hạn dưới dạng chuỗi để hiển thị đúng ngày đã nhập. |
+| 2 | Phân biệt đúng ngày nhuận và ngày không tồn tại. | `node todo.js add "Ngày sai" --due 2026-02-29` báo `Ngày không tồn tại.`, mã 1. `node todo.js add "Ngày nhuận" --due 2028-02-29` tạo #5. `node ../starter/kiem_thu/chay.js 2` đạt 19/19, gồm test 2.3 ở Việt Nam, UTC và New York. | Giữ phép kiểm tra ngày theo UTC trước khi cấp số. |
 | 3 | ... | ... | ... |
 
 ## 2. Số liệu từng lần
@@ -29,5 +30,5 @@ Số lượt gửi tính theo tin nhắn riêng giao tính năng cho agent. Code
 |---|---|---|---|---|---|
 | 0 | 1 (`?? todo.js`) | 0/8 | 8/8 | 0 | 0 |
 | 1 | 1 (`M todo.js`) | 12/12 | 12/12 | 0 | 0 |
-| 2 | ... | ... | ... | ... | ... |
+| 2 | 1 (`M todo.js`) | 19/19 | 19/19 | 0 | 0 |
 | 3 | ... | ... | ... | ... | ... |

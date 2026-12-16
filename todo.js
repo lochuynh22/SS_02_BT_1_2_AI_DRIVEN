@@ -33,8 +33,21 @@ function findTask(tasks, value) {
   return task;
 }
 
+function parseDue(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new Error('Hạn phải có dạng YYYY-MM-DD.');
+  }
+  // Đối chiếu ngày UTC để phát hiện ngày bị tự chuyển sang tháng sau.
+  const date = new Date(value + 'T00:00:00Z');
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+    throw new Error('Ngày không tồn tại.');
+  }
+  return value;
+}
+
 function format(task) {
-  return `#${task.id} [${task.done ? 'x' : ' '}] ${task.name}`;
+  const due = task.due ? ` (hạn ${task.due})` : '';
+  return `#${task.id} [${task.done ? 'x' : ' '}] ${task.name}${due}`;
 }
 
 function run(command, ...args) {
@@ -46,10 +59,13 @@ function run(command, ...args) {
       if (args.length) throw new Error('Lệnh list không cần tham số.');
       return tasks.map(format).join('\n') || 'Chưa có việc nào.';
     case 'add': {
-      if (args.length !== 1) throw new Error('Cách dùng: add "<tên việc>"');
+      if (args.length !== 1 && !(args.length === 3 && args[1] === '--due')) {
+        throw new Error('Cách dùng: add "<tên việc>" [--due YYYY-MM-DD]');
+      }
       const name = taskName(args[0]);
+      const due = args.length === 3 ? parseDue(args[2]) : null;
       const id = data.nextId++;
-      tasks.push({ id, name, done: false });
+      tasks.push({ id, name, done: false, due });
       save(data);
       return `Đã thêm #${id}: ${name}`;
     }
