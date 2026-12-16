@@ -20,7 +20,8 @@ Bản tham khảo có AI hỗ trợ. Codex thực hiện cả bước chuẩn b�
 | 1 | Không thấy chỗ hỏng. Đổi tên giữ nguyên số và trạng thái. | `node todo.js rename 1 "Đặt phòng A"`, `node todo.js rename 2 "Gửi lịch cho khách"` rồi `node todo.js list` cho `#1 [ ] Đặt phòng A` và `#2 [x] Gửi lịch cho khách`. `node todo.js rename 2 "   "` trả mã 1. `node ../starter/kiem_thu/chay.js 1` đạt 12/12, 0 lỗi. | Giữ vì chỉ trường tên thay đổi, 8 test cũ vẫn qua. |
 | 2 | Không thấy chỗ hỏng khi thêm có hạn hoặc không hạn. | `node todo.js add "In tài liệu" --due 2026-12-10` và `node todo.js add "Thử máy chiếu"` tạo #3 và #4. `node todo.js list` in `#3 [ ] In tài liệu (hạn 2026-12-10)` và `#4 [ ] Thử máy chiếu`. | Giữ cách lưu hạn dưới dạng chuỗi để hiển thị đúng ngày đã nhập. |
 | 2 | Phân biệt đúng ngày nhuận và ngày không tồn tại. | `node todo.js add "Ngày sai" --due 2026-02-29` báo `Ngày không tồn tại.`, mã 1. `node todo.js add "Ngày nhuận" --due 2028-02-29` tạo #5. `node ../starter/kiem_thu/chay.js 2` đạt 19/19, gồm test 2.3 ở Việt Nam, UTC và New York. | Giữ phép kiểm tra ngày theo UTC trước khi cấp số. |
-| 3 | ... | ... | ... |
+| 3 | Không thấy chỗ hỏng khi xóa giữa danh sách và xóa việc có số lớn nhất. | Sau khi thêm A, B, C, `node todo.js delete 7` rồi `node todo.js list` còn `#6 [ ] A`, `#8 [ ] C` và các việc #1–#5. Sau `node todo.js delete 8`, `node todo.js add "D"` tạo #9. | Giữ bộ đếm nextId độc lập với số việc còn lại. |
+| 3 | Xóa lặp và nhập sai đều giữ nguyên dữ liệu. | `node todo.js delete 7` lần hai, `node todo.js delete 6abc`, `node todo.js delete 6 8` và các số 0, -1, 1.5 đều trả mã 1. `Get-FileHash todos.json` trước và sau giống nhau. `node ../starter/kiem_thu/chay.js 3` báo # tests 25, # pass 25, # fail 0. | Giữ bước kiểm tra số lượng tham số và tìm đúng việc trước khi xóa. |
 
 ## 2. Số liệu từng lần
 
@@ -31,4 +32,4 @@ Số lượt gửi tính theo tin nhắn riêng giao tính năng cho agent. Code
 | 0 | 1 (`?? todo.js`) | 0/8 | 8/8 | 0 | 0 |
 | 1 | 1 (`M todo.js`) | 12/12 | 12/12 | 0 | 0 |
 | 2 | 1 (`M todo.js`) | 19/19 | 19/19 | 0 | 0 |
-| 3 | ... | ... | ... | ... | ... |
+| 3 | 1 (`M todo.js`) | 25/25 | 25/25 | 0 | 0 |

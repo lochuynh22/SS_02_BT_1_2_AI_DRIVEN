@@ -83,8 +83,15 @@ function run(command, ...args) {
       save(data);
       return `Đã đổi tên #${task.id}: ${task.name}`;
     }
+    case 'delete': {
+      if (args.length !== 1) throw new Error('Cách dùng: delete <số>');
+      const task = findTask(tasks, args[0]);
+      data.tasks = tasks.filter(t => t.id !== task.id);
+      save(data);
+      return `Đã xóa #${task.id}: ${task.name}`;
+    }
     default:
-      throw new Error('Cách dùng: node todo.js add | list | done | rename');
+      throw new Error('Cách dùng: node todo.js add | list | done | rename | delete');
   }
 }
 
