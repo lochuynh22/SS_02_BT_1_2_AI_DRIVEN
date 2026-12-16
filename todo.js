@@ -8,8 +8,14 @@ const commands = {
   list: () => tasks.listTasks(),
   done: args => tasks.markDone(args[0]),
   rename: args => tasks.renameTask(args[0], args.slice(1).join(' ')),
-  delete: args => tasks.removeTask(args[0]),
-  clear: () => tasks.clearDone(),
+  delete: args => {
+    if (args.length !== 1) throw new UserError('Cách dùng: delete <số>');
+    return tasks.removeTask(args[0]);
+  },
+  clear: args => {
+    if (args.length) throw new UserError('Cách dùng: clear');
+    return tasks.clearDone();
+  },
 };
 
 function main(argv) {
