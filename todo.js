@@ -1,0 +1,73 @@
+const fs = require('node:fs');
+const path = require('node:path');
+
+const file = path.join(__dirname, 'todos.json');
+
+function load() {
+  if (!fs.existsSync(file)) return { nextId: 1, tasks: [] };
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (!Array.isArray(data?.tasks) || !Number.isSafeInteger(data.nextId) || data.nextId < 1) {
+    throw new Error('Cấu trúc todos.json không hợp lệ.');
+  }
+  return data;
+}
+
+function save(data) {
+  const temp = file + '.' + process.pid + '.tmp';
+  fs.writeFileSync(temp, JSON.stringify(data, null, 2) + '\n', 'utf8');
+  fs.renameSync(temp, file);
+}
+
+function taskName(value) {
+  if (!value?.trim()) throw new Error('Tên việc không được rỗng.');
+  if (/[\r\n]/.test(value)) throw new Error('Tên việc phải nằm trên một dòng.');
+  return value.trim();
+}
+
+function findTask(tasks, value) {
+  if (!/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value))) {
+    throw new Error('Số việc phải là số nguyên dương.');
+  }
+  const task = tasks.find(t => t.id === Number(value));
+  if (!task) throw new Error(`Không có việc #${value}.`);
+  return task;
+}
+
+function format(task) {
+  return `#${task.id} [${task.done ? 'x' : ' '}] ${task.name}`;
+}
+
+function run(command, ...args) {
+  const data = load();
+  const { tasks } = data;
+
+  switch (command) {
+    case 'list':
+      if (args.length) throw new Error('Lệnh list không cần tham số.');
+      return tasks.map(format).join('\n') || 'Chưa có việc nào.';
+    case 'add': {
+      if (args.length !== 1) throw new Error('Cách dùng: add "<tên việc>"');
+      const name = taskName(args[0]);
+      const id = data.nextId++;
+      tasks.push({ id, name, done: false });
+      save(data);
+      return `Đã thêm #${id}: ${name}`;
+    }
+    case 'done': {
+      if (args.length !== 1) throw new Error('Cách dùng: done <số>');
+      const task = findTask(tasks, args[0]);
+      task.done = true;
+      save(data);
+      return `Đã xong #${task.id}: ${task.name}`;
+    }
+    default:
+      throw new Error('Cách dùng: node todo.js add | list | done');
+  }
+}
+
+try {
+  console.log(run(...process.argv.slice(2)));
+} catch (error) {
+  console.error(error instanceof SyntaxError ? 'Không đọc được JSON trong todos.json.' : error.message);
+  process.exitCode = 1;
+}

@@ -1,32 +1,33 @@
-# Nhật ký chỗ hỏng: app Todo làm bằng vibe coding
+# Nhật ký chỗ hỏng của app Todo
 
-Mức AI: AI-2 (làm cùng Claude Code, ghi nhật ký).
+Bản tham khảo có AI hỗ trợ. Codex thực hiện cả bước chuẩn bị, viết mã, kiểm thử, ghi nhật ký và commit. Chặng 1 có AI hỗ trợ nên không đáp ứng điều kiện AI-0.
 
-- Họ tên: ...
-- Lớp: ...
-- Bản Claude Code (`claude --version`): ...
-- Chế độ đã dùng: ...
-- Ngày làm: ...
+- Họ tên: Huỳnh La Tiến Lộc
+- Lớp: ADV-k24 (mã trên LMS)
+- Bản Claude Code (`claude --version`): 2.1.321 (Claude Code), chỉ kiểm tra phiên bản
+- Chế độ đã dùng: Codex, không chạy phiên Claude Code Manual
+- Ngày làm: 16/12/2026
+- Môi trường: Node v24.15.0, Git 2.55.0.windows.4
 
 ## 1. Nhật ký
 
-Mỗi chỗ hỏng một dòng. Lần giao việc nào không thấy chỗ hỏng cũng ghi một dòng "Không thấy chỗ hỏng" kèm bằng chứng.
-Cột "Bằng chứng" chép lệnh đã chạy (trong dấu backtick) và kết quả đọc được. Cột "Xử lý" bắt đầu bằng một trong ba chữ: Giữ, Sửa, Quay lui.
+Ở commit chuẩn bị, `node ../starter/kiem_thu/chay.js 0` chạy 8 test, qua 0 vì chưa có `todo.js`. Trước mỗi lần triển khai, `git status --short` không in gì. Mỗi lần chỉ thay đổi một tệp mã, sau khi kiểm tra mới cập nhật nhật ký.
 
 | Lần giao việc | Điều thấy | Bằng chứng: lệnh và kết quả | Xử lý |
 |---|---|---|---|
-| 0 | ... | ... | ... |
+| 0 | Cả 8 test dừng khi Node truy cập đường dẫn tạm trong AppData. | `node ../starter/kiem_thu/chay.js 0` báo 0/8, cùng lỗi `EPERM: operation not permitted, lstat`. Chạy lại với quyền truy cập thư mục tạm đạt 8/8, 0 lỗi. | Giữ mã vì lần chạy lại cùng phiên bản đã qua đủ 8 test. Các lần sau dùng thư mục tạm có quyền ghi. |
+| 0 | Không thấy chỗ hỏng khi thử add, list và done. | `node todo.js done 2` rồi `node todo.js list` in `#1 [ ] Đặt phòng họp` và `#2 [x] Gửi lịch demo cho khách`. `node todo.js done 9` báo `Không có việc #9.`, mã 1. | Giữ cách tìm theo số việc và báo lỗi trước khi ghi dữ liệu. |
 | 1 | ... | ... | ... |
 | 2 | ... | ... | ... |
 | 3 | ... | ... | ... |
 
 ## 2. Số liệu từng lần
 
-Ghi ngay khi agent báo xong, trước khi sửa gì.
+Số lượt gửi tính theo tin nhắn riêng giao tính năng cho agent. Codex thực hiện bốn yêu cầu có sẵn trong một đề, không có lượt gửi riêng cho từng tính năng. Cột đầu về test ghi kết quả lần chạy đầu, kể cả sự cố thư mục tạm.
 
 | Lần | Tệp bị đổi (`git status --short`) | Test ngay sau khi agent xong (`# pass` / `# tests`) | Test sau khi xử lý | Số lượt gửi cho agent | Số lần quay lui |
 |---|---|---|---|---|---|
-| 0 | ... | ... | ... | ... | ... |
+| 0 | 1 (`?? todo.js`) | 0/8 | 8/8 | 0 | 0 |
 | 1 | ... | ... | ... | ... | ... |
 | 2 | ... | ... | ... | ... | ... |
 | 3 | ... | ... | ... | ... | ... |
